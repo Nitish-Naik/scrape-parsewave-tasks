@@ -1,4 +1,4 @@
-# dynamic-scrapper
+# ideabrowser-scrapper
 
 A small, focused Python project to scrape, normalize and save idea pages from IdeaBrowser.
 
