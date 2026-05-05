@@ -2,8 +2,15 @@ import re
 from firecrawl import Firecrawl
 import os
 import time
+from dotenv import load_dotenv
 
-app = Firecrawl(api_key="fc-55393c47d514497c966083f5a8427454")
+# Load environment from .env (if present) and environment variables
+load_dotenv()
+api_key = os.getenv("FIRECRAWL_API_KEY")
+if not api_key:
+    raise SystemExit("FIRECRAWL_API_KEY not set. Add it to a .env file or export it in your environment.")
+
+app = Firecrawl(api_key=api_key)
 
 output_dir = "ideabrowser/ideas_page_wise"
 os.makedirs(output_dir, exist_ok=True)
